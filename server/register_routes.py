@@ -8,6 +8,7 @@ from sqlalchemy.exc import (
 
 from server.config import get_config
 from server.database import db
+from server.routes.admin import admin_bp
 from server.routes.data import data_bp
 from server.routes.export import export_bp
 from server.routes.powerbi import powerbi_bp
@@ -57,6 +58,7 @@ def register_routes(app: Flask):
         return {'error': 'An error occurred while processing this request.'}, 500
 
     # Register routes
+    app.register_blueprint(admin_bp, url_prefix='/api/admin')
     app.register_blueprint(data_bp, url_prefix='/api/data')
     app.register_blueprint(user_bp, url_prefix='/api/user')
     app.register_blueprint(powerbi_bp, url_prefix='/api/powerbi')

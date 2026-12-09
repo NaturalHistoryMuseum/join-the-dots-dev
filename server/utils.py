@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
+from flask import abort, request
+from flask import current_app as app
 from flask_jwt_extended import (
     create_access_token,
     get_jwt,
@@ -93,3 +95,52 @@ def get_person_id(user_id):
         return None
     person_id = user.person_id
     return person_id
+
+
+def check_admin():
+    """Check user is an admin."""
+    user_id = get_jwt_identity()
+    data = db.session.execute(
+        select(
+            Users,
+            Roles,
+        )
+        .join(Roles, Users.role_id == Roles.role_id)
+        .where(Users.user_id == user_id)
+    ).one_or_none()
+
+    return data.Roles.level == 4
+
+
+def require_admin(f):
+    """Require user to be admin."""
+    from functools import wraps
+
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        # Check for API key in headers
+        if check_admin():
+            return f(*args, **kwargs)
+        # Abort if unauthorised
+        abort(401)
+
+    return decorated_function
+
+
+def require_api_key(f):
+    """Check allowed api keys are present in request."""
+    from functools import wraps
+
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        # Check for API key in headers
+        provided_key = request.headers.get('x-api-key')
+        if provided_key and (
+            provided_key == app.config['POWERBI_API_KEY']
+            or provided_key == app.config['IMT_API_KEY']
+        ):
+            return f(*args, **kwargs)
+        # Abort if unauthorised
+        abort(401)
+
+    return decorated_function
