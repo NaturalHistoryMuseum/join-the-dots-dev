@@ -47,7 +47,6 @@ from server.schemas import (
     LibraryAndArchivesFunctionDDSchema,
     StorageContainerDDSchema,
     StorageRoomDDSchema,
-    TaxonDDSchema,
     UnitByUsersSchema,
     UsersDDSchema,
 )
@@ -751,6 +750,15 @@ def get_category():
     return jsonify(data)
 
 
+@data_bp.route('/sections', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_sections():
+    """Get all sections data."""
+    data = db.session.execute(select(Section)).scalars().all()
+    return jsonify(data)
+
+
 @data_bp.route('/all-roles', methods=['GET'])
 @jwt_required()
 @cache.cached(timeout=1800)
@@ -834,6 +842,33 @@ def get_all_divisions():
     return jsonify(schema.dump(data))
 
 
+@data_bp.route('/all-department', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_all_department():
+    """Get all department data."""
+    data = db.session.execute(select(Department)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-category', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_all_category():
+    """Get all category data."""
+    data = db.session.execute(select(Category)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-rank', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_all_rank():
+    """Get all rank data."""
+    data = db.session.execute(select(Rank)).scalars().all()
+    return jsonify(data)
+
+
 @data_bp.route('/container-data', methods=['GET'])
 @jwt_required()
 @cache.cached(timeout=1800)
@@ -852,7 +887,6 @@ def get_all_taxon():
 
     Also adds the department tag to the label name.
     """
-    taxon_dd_schema = TaxonDDSchema(many=True)
     label_prefix = case(
         (Taxon.taxon_life_science_id.is_(None), 'ES '),
         (Taxon.taxon_palaeontology_id.is_(None), 'LS '),
@@ -862,9 +896,12 @@ def get_all_taxon():
         'label'
     )
 
-    stmt = select(Taxon.taxon_id.label('value'), label)
-    rows = db.session.execute(stmt).mappings().all()
-    return jsonify(taxon_dd_schema.dump(rows))
+    rows = (
+        db.session.execute(select(Taxon, Taxon.taxon_id.label('value'), label))
+        .scalars()
+        .all()
+    )
+    return jsonify(rows)
 
 
 @data_bp.route('/all-curatorial-definition', methods=['GET'])
@@ -941,6 +978,42 @@ def get_all_public_rooms():
     return jsonify(schema.dump(data))
 
 
+@data_bp.route('/all-floor', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_floor():
+    """Get all floor data."""
+    data = db.session.execute(select(Floor)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-storage-rooms', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_storage_rooms():
+    """Get all storage room data."""
+    data = db.session.execute(select(StorageRoom)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-building', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_building():
+    """Get all building data."""
+    data = db.session.execute(select(Building)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-site', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_site():
+    """Get all site data."""
+    data = db.session.execute(select(Site)).scalars().all()
+    return jsonify(data)
+
+
 @data_bp.route('/all-lib-function', methods=['GET'])
 @jwt_required()
 @cache.cached(timeout=1800)
@@ -949,6 +1022,33 @@ def get_all_lib_function():
     data = db.session.execute(select(LibraryAndArchivesFunction)).scalars().all()
     schema = LibraryAndArchivesFunctionDDSchema(many=True)
     return jsonify(schema.dump(data))
+
+
+@data_bp.route('/all-bibliographic-level', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_bibliographic_level():
+    """Get all bibliographic levels data."""
+    data = db.session.execute(select(BibliographicLevel)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-item-type', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_item_type():
+    """Get all item type data."""
+    data = db.session.execute(select(ItemType)).scalars().all()
+    return jsonify(data)
+
+
+@data_bp.route('/all-preservation-method', methods=['GET'])
+@jwt_required()
+@cache.cached(timeout=1800)
+def get_preservation_method():
+    """Get all preservation method data."""
+    data = db.session.execute(select(PreservationMethod)).scalars().all()
+    return jsonify(data)
 
 
 @data_bp.route('/all-curators', methods=['GET'])

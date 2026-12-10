@@ -1,29 +1,9 @@
-from flask import Blueprint, abort, jsonify, request
-from flask import current_app as app
+from flask import Blueprint, jsonify
 from server.database import db
-from server.utils import database_name
+from server.utils import database_name, require_api_key
 from sqlalchemy import text
 
 powerbi_bp = Blueprint('powerbi', __name__)
-
-
-def require_api_key(f):
-    """Check allowed api keys are present in request."""
-    from functools import wraps
-
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        # Check for API key in headers
-        provided_key = request.headers.get('x-api-key')
-        if provided_key and (
-            provided_key == app.config['POWERBI_API_KEY']
-            or provided_key == app.config['IMT_API_KEY']
-        ):
-            return f(*args, **kwargs)
-        # Abort if unauthorised
-        abort(401)
-
-    return decorated_function
 
 
 @powerbi_bp.route('/data/<table>')
