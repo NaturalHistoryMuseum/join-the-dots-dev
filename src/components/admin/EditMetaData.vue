@@ -1,5 +1,15 @@
 <template>
   <OverlayMessage />
+  <p>
+    This page allows you to edit metadata - this is a simple editor and
+    <strong>should only be used for small wording changes</strong>. Any larger
+    changes (e.g. structural changes) must be done by a developer — please reach
+    out to jointhedots@nhm.ac.uk with details of the change you want to make.
+  </p>
+  <p>
+    <strong>Warning:</strong> All changes will affect all units immediately and
+    will affect all historical data.
+  </p>
   <div class="tables-btns">
     <div v-for="table in data_tables" :key="table.table">
       <zoa-button
@@ -249,7 +259,7 @@ export default {
           }
 
           // Exclude dropdown keys
-          if (!fields.includes(key) && key !== 'label' && key !== 'value') {
+          if (key !== 'label' && key !== 'value') {
             fields.push({ key: key, label: key, type: type });
           }
         });
