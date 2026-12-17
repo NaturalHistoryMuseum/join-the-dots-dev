@@ -19,10 +19,17 @@ class GeographicOriginDDSchema(ma.SQLAlchemyAutoSchema):
 
     class Meta:
         model = GeographicOrigin
-        exclude = ('geographic_origin_name', 'geographic_origin_id')
 
-    label = fields.String(attribute='geographic_origin_name')
-    value = fields.String(attribute='geographic_origin_id')
+    label = fields.Method('get_label')
+    value = fields.Method('get_value')
+    geographic_origin_id = fields.String()
+    geographic_origin_name = fields.String()
+
+    def get_label(self, obj):
+        return obj.geographic_origin_name
+
+    def get_value(self, obj):
+        return obj.geographic_origin_id
 
 
 class GeologicalTimePeriodDDSchema(ma.SQLAlchemyAutoSchema):
@@ -30,10 +37,17 @@ class GeologicalTimePeriodDDSchema(ma.SQLAlchemyAutoSchema):
 
     class Meta:
         model = GeologicalTimePeriod
-        exclude = ('period_name', 'geological_time_period_id')
 
-    label = fields.String(attribute='period_name')
-    value = fields.String(attribute='geological_time_period_id')
+    label = fields.Method('get_label')
+    value = fields.Method('get_value')
+    geological_time_period_id = fields.String()
+    period_name = fields.String()
+
+    def get_label(self, obj):
+        return obj.period_name
+
+    def get_value(self, obj):
+        return obj.geological_time_period_id
 
 
 class DivisionDDSchema(ma.SQLAlchemyAutoSchema):
@@ -59,10 +73,17 @@ class StorageContainerDDSchema(ma.SQLAlchemyAutoSchema):
 
     class Meta:
         model = StorageContainer
-        exclude = ('container_name', 'storage_container_id')
 
-    label = fields.String(attribute='container_name')
-    value = fields.String(attribute='storage_container_id')
+    label = fields.Method('get_label')
+    value = fields.Method('get_value')
+    storage_container_id = fields.String()
+    container_name = fields.String()
+
+    def get_label(self, obj):
+        return obj.container_name
+
+    def get_value(self, obj):
+        return obj.storage_container_id
 
 
 class StorageRoomDDSchema(ma.SQLAlchemyAutoSchema):
@@ -70,17 +91,17 @@ class StorageRoomDDSchema(ma.SQLAlchemyAutoSchema):
 
     class Meta:
         model = StorageRoom
-        exclude = ('room_code', 'storage_room_id')
 
-    label = fields.String(attribute='room_code')
-    value = fields.String(attribute='storage_room_id')
+    label = fields.Method('get_label')
+    value = fields.Method('get_value')
+    storage_room_id = fields.String()
+    room_code = fields.String()
 
+    def get_label(self, obj):
+        return obj.room_code
 
-class TaxonDDSchema(ma.Schema):
-    """Creates a schema to be used in dropdown fields."""
-
-    label = fields.String()
-    value = fields.String()
+    def get_value(self, obj):
+        return obj.storage_room_id
 
 
 class CuratorialUnitDefinitionDDSchema(ma.SQLAlchemyAutoSchema):
@@ -88,10 +109,17 @@ class CuratorialUnitDefinitionDDSchema(ma.SQLAlchemyAutoSchema):
 
     class Meta:
         model = CuratorialUnitDefinition
-        exclude = ('description', 'curatorial_unit_definition_id')
 
-    label = fields.String(attribute='description')
-    value = fields.String(attribute='curatorial_unit_definition_id')
+    label = fields.Method('get_label')
+    value = fields.Method('get_value')
+    curatorial_unit_definition_id = fields.String()
+    description = fields.String()
+
+    def get_label(self, obj):
+        return obj.description
+
+    def get_value(self, obj):
+        return obj.curatorial_unit_definition_id
 
 
 class LibraryAndArchivesFunctionDDSchema(ma.SQLAlchemyAutoSchema):
@@ -99,10 +127,17 @@ class LibraryAndArchivesFunctionDDSchema(ma.SQLAlchemyAutoSchema):
 
     class Meta:
         model = LibraryAndArchivesFunction
-        exclude = ('function_name', 'library_and_archives_function_id')
 
-    label = fields.String(attribute='function_name')
-    value = fields.String(attribute='library_and_archives_function_id')
+    label = fields.Method('get_label')
+    value = fields.Method('get_value')
+    library_and_archives_function_id = fields.String()
+    function_name = fields.String()
+
+    def get_label(self, obj):
+        return obj.function_name
+
+    def get_value(self, obj):
+        return obj.library_and_archives_function_id
 
 
 class UsersDDSchema(ma.SQLAlchemyAutoSchema):

@@ -27,6 +27,7 @@ import RichEditor from '@/components/RichEditor.vue';
 import TopTabs from '@/components/TopTabs.vue';
 import AdminIssues from '@/components/admin/AdminIssues.vue';
 import AdminPermissions from '@/components/admin/AdminPermissions.vue';
+import EditMetaData from '@/components/admin/EditMetaData.vue';
 import GuidanceView from '@/components/admin/GuidanceView.vue';
 import ManageChangeLog from '@/components/admin/ManageChangeLog.vue';
 import ManageEnhancements from '@/components/admin/ManageEnhancements.vue';
@@ -67,6 +68,11 @@ export default {
           section_id: 5,
           section_name: 'Manage Enhancements',
           component: ManageEnhancements,
+        },
+        {
+          section_id: 6,
+          section_name: 'Edit Meta Data',
+          component: EditMetaData,
         },
       ],
       active_tab: 0,
