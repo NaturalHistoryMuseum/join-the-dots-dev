@@ -1,6 +1,6 @@
 {
   "name": "@nhm-data/join-the-dots",
-  "version": "1.11.6",
+  "version": "1.11.7",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,3 +1,13 @@
+## v1.11.7 (2026-12-17)
+
+### Fix
+
+- adds admin ability to edit tables meta data
+
+### Minor UI Changes
+
+- change admin meta data warning message
+
 ## v1.11.6 (2026-11-13)
 
 ### Fix
